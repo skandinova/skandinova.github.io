@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (await render(p)).Content })));
+
+const roman = (n: number) =>
+  ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][n - 1] ?? String(n);
+---
+
+<Base title="Portfolio">
+  <div class="page">
+    <header class="page-head">
+      <h1>Portfolio</h1>
+      <ol class="index">
+        {projects.map((p, i) => (
+          <li><a href={`#${p.id}`}><span class="n">{roman(i + 1)}</span>{p.data.title}</a></li>
+        ))}
+      </ol>
+    </header>
+
+    {rendered.map(({ p, Content }, i) => (
+      <section class="section" id={p.id}>
+        <div class="section-title">
+          <span class="n">{roman(i + 1)}</span>
+          <div>
+            <h2>{p.data.title}</h2>
+            <p class="tools">{p.data.tools.join(', ')}</p>
+            {p.data.link && <p class="caps link"><a href={p.data.link.href}>{p.data.link.label}</a></p>}
+          </div>
+        </div>
+        <div class="body">
+          <Content />
+          {p.data.image && (
+            <figure>
+              <img src={p.data.image} alt={p.data.imageAlt ?? ''} loading="lazy" />
+            </figure>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0 4rem;
+    align-items: end;
+    padding: 5rem 0 4.5rem;
+  }
+  h1 {
+    font-family: var(--font-name);
+    font-weight: 500;
+    font-size: clamp(3.4rem, 7vw, 6.5rem);
+    line-height: 0.9;
+  }
+
+  .index { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
+  .index li { border-bottom: 1px solid var(--hair); }
+  .index a { display: flex; gap: 1rem; padding: 0.6rem 0; text-decoration: none; }
+  .index a:hover { text-decoration: underline; text-decoration-color: var(--ink); }
+  .index .n { color: var(--accent); font-style: italic; width: 2.5rem; flex: none; }
+
+  .tools { color: var(--soft); font-style: italic; font-size: 1.05rem; margin-top: 0.6rem; }
+  .link { margin-top: 1.25rem; }
+  .link a { text-decoration-color: var(--ink); }
+
+  .body :global(p) { margin-bottom: 1rem; }
+  .body :global(details) { margin-top: 0.5rem; }
+  .body :global(summary) {
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .body :global(summary::marker) { color: var(--accent); }
+
+  figure { margin-top: 1.5rem; }
+  figure img { border: 1px solid var(--hair); }
+
+  @media (max-width: 860px) {
+    .page-head { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
+  }
+</style>

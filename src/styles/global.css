@@ -1,0 +1,103 @@
+@import '@fontsource-variable/grenze-gotisch';
+@import '@fontsource-variable/eb-garamond';
+@import '@fontsource-variable/eb-garamond/wght-italic.css';
+@import '@fontsource/ibm-plex-mono/400.css'; /* code blocks only */
+
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #ebe6dc;
+  --ink: #161412;
+  --soft: #6b645b;
+  --hair: #c8c0b2;
+  --accent: #5c1d1b;
+
+  --font-name: 'Grenze Gotisch Variable', serif;
+  --font-body: 'EB Garamond Variable', Garamond, serif;
+  --font-code: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --gutter: clamp(1.5rem, 6vw, 5.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-feature-settings: 'onum' 1;
+}
+
+main { flex: 1; }
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration-color: var(--hair); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--ink); }
+
+::selection { background: var(--ink); color: var(--bg); }
+
+.page { padding-inline: var(--gutter); }
+
+/* Letterspaced capitals for labels and navigation */
+.caps {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.soft { color: var(--soft); }
+
+/* Two-column section: heading on the left, content on the right */
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 4rem;
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--ink);
+}
+.section-title {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+  display: flex;
+  gap: 1.25rem;
+  align-items: baseline;
+}
+.section-title .n { color: var(--accent); font-style: italic; font-size: 1.3rem; min-width: 2rem; }
+.section-title h2 { font-weight: 400; font-size: 1.9rem; line-height: 1.2; }
+
+/* Entries inside a section */
+.entry { padding: 1.75rem 0; border-top: 1px solid var(--hair); }
+.entry:first-child { padding-top: 0; border-top: 0; }
+.entry .when { font-style: italic; color: var(--soft); font-size: 1.05rem; }
+.entry h3 { font-weight: 500; font-size: 1.45rem; line-height: 1.25; margin-top: 0.15rem; }
+.entry .where { font-style: italic; margin-bottom: 0.75rem; }
+.entry ul { padding-left: 1.1rem; }
+.entry li { margin-bottom: 0.3rem; padding-left: 0.25rem; }
+.entry li::marker { color: var(--hair); }
+.entry .tools { margin-top: 0.9rem; font-size: 1rem; color: var(--soft); }
+
+/* Code blocks (Shiki): the only place the monospace face appears */
+pre.astro-code {
+  background-color: #e3ddd1 !important;
+  border-left: 2px solid var(--ink);
+  padding: 1rem 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  max-height: 30rem;
+  overflow: auto;
+  margin-top: 1rem;
+}
+pre.astro-code code { font-family: var(--font-code); }
+
+@media (max-width: 860px) {
+  body { font-size: 1.1rem; }
+  .section { grid-template-columns: 1fr; padding: 3rem 0; }
+  .section-title { position: static; margin-bottom: 2rem; }
+}

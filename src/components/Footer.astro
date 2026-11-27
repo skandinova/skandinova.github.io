@@ -1,0 +1,22 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer page">
+  <p class="caps soft">© {year} Jacob Seamus Olson</p>
+  <p class="caps soft"><a href="https://github.com/skandinova">GitHub</a></p>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--ink);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .site-footer a { text-decoration: none; }
+  .site-footer a:hover { color: var(--ink); }
+</style>

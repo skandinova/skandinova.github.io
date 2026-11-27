@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Referrer-restricted key; it's visible in the browser no matter what.
+const ARCGIS_API_KEY =
+  'AAPTaIVzDwqQHEh8taThEj1hx7Q..orUO5jEYb4aiCS6Eb0OZV5hAyLUNIJsDJ4y_o45h3s-3WkhOi3SWGSYv-TL1GJd5FqKumaOyx9Mw1O_ogZxs-9cf7pi4V8J-_9udNJQaWv2ZcvCWi5AkZ6OV0zVL65CgnJJdB1q5a-OivpMaIEYECMYoaVAOYhHVUe1V9SZhXmb_rVVqCqa9rZpKe9AVpc-8yc1F9WRLBzDbwMuv9FA2AfPLFyJilHAEb10TQf3yK2LF109lQL_P7N4Y_jP815c.AT1_Gj1ouNqT';
+const WEBMAP_ID = 'b7dbfc506ccc4bb58fc9049f9ccf4d01';
+---
+
+<Base title="Travel Map" fullBleed>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://js.arcgis.com/4.32/esri/themes/light/main.css" />
+    <script is:inline src="https://js.arcgis.com/4.32/"></script>
+  </Fragment>
+
+  <div class="map-shell">
+    <div id="viewDiv"></div>
+  </div>
+
+  <script is:inline define:vars={{ ARCGIS_API_KEY, WEBMAP_ID }}>
+    require(['esri/config', 'esri/WebMap', 'esri/views/MapView'], (esriConfig, WebMap, MapView) => {
+      esriConfig.apiKey = ARCGIS_API_KEY;
+      const webmap = new WebMap({ portalItem: { id: WEBMAP_ID } });
+      new MapView({ container: 'viewDiv', map: webmap });
+    });
+  </script>
+</Base>
+
+<style>
+  .map-shell { position: relative; flex: 1; min-height: 0; border-top: 1px solid var(--ink); }
+  #viewDiv { position: absolute; inset: 0; }
+</style>

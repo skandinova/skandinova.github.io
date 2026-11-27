@@ -1,0 +1,172 @@
+---
+import Base from '../layouts/Base.astro';
+import { intro, experience, skills, education, certifications, organizations } from '../data/resume';
+
+const index = [
+  { n: 'I', id: 'experience', label: 'Experience', note: '2022 to present' },
+  { n: 'II', id: 'education', label: 'Education', note: 'CSULB, BA & MS' },
+  { n: 'III', id: 'skills', label: 'Skills', note: 'Esri, open source, web' },
+  { n: 'IV', id: 'credentials', label: 'Credentials', note: 'Certifications & memberships' },
+];
+---
+
+<Base>
+  <section class="hero page">
+    <div class="hero-left">
+      <!-- Coat of arms could sit above the name here later -->
+      <h1>Jacob<br />Seamus Olson</h1>
+      <p class="role">{intro.role}, {intro.location}</p>
+    </div>
+
+    <div class="hero-right">
+      <div class="summary">
+        <p class="caps soft">Summary</p>
+        {intro.summary.map((p) => <p>{p}</p>)}
+        <p class="links">
+          {intro.links.map((l, i) => (
+            <>
+              {i > 0 && <span class="soft"> · </span>}
+              <a href={l.href}>{l.label}</a>
+            </>
+          ))}
+        </p>
+      </div>
+
+      <ol class="index">
+        {index.map((s) => (
+          <li>
+            <a href={`#${s.id}`}>
+              <span class="n">{s.n}</span>
+              <span class="label">{s.label}</span>
+              <span class="note">{s.note}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <div class="page">
+    <section class="section" id="experience">
+      <div class="section-title"><span class="n">I</span><h2>Experience</h2></div>
+      <div>
+        {experience.map((job) => (
+          <article class="entry">
+            <p class="when">{job.dates}</p>
+            <h3>{job.title}</h3>
+            <p class="where">{job.org}</p>
+            <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
+            <p class="tools">{job.tools.join(', ')}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-title"><span class="n">II</span><h2>Education</h2></div>
+      <div>
+        {education.map((e) => (
+          <article class="entry">
+            <p class="when">{e.dates}</p>
+            <h3>{e.degree}</h3>
+            <p class="where">{e.school}</p>
+            <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>
+            <p class="tools">{e.tools.join(', ')}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-title"><span class="n">III</span><h2>Skills</h2></div>
+      <dl class="pairs">
+        {skills.map((s) => (
+          <div>
+            <dt class="caps soft">{s.group}</dt>
+            <dd>{s.items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="section" id="credentials">
+      <div class="section-title"><span class="n">IV</span><h2>Credentials</h2></div>
+      <dl class="pairs">
+        <div>
+          <dt class="caps soft">Certifications</dt>
+          <dd>{certifications.map((c) => <span class="line">{c}</span>)}</dd>
+        </div>
+        <div>
+          <dt class="caps soft">Memberships</dt>
+          <dd>{organizations.map((o) => <span class="line">{o}</span>)}</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    min-height: calc(100dvh - 5.5rem);
+    padding-bottom: 4rem;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-right: 3rem;
+    padding-bottom: 1rem;
+  }
+  h1 {
+    font-family: var(--font-name);
+    font-weight: 500;
+    font-size: clamp(3.6rem, 8.2vw, 8rem);
+    line-height: 0.9;
+  }
+  .role { margin-top: 2.5rem; font-style: italic; font-size: 1.35rem; color: var(--soft); }
+
+  .hero-right {
+    border-left: 1px solid var(--hair);
+    padding-left: 2.5rem;
+    padding-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .summary p + p { margin-top: 0.9rem; }
+  .summary .caps { margin-bottom: 1.1rem; }
+  .summary p:nth-of-type(2)::first-letter { color: var(--accent); }
+  .links { font-size: 1.05rem; }
+
+  .index { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
+  .index li { border-bottom: 1px solid var(--hair); }
+  .index a { display: flex; align-items: baseline; gap: 1rem; padding: 0.7rem 0; text-decoration: none; }
+  .index a:hover .label { text-decoration: underline; text-decoration-color: var(--ink); }
+  .index .n { color: var(--accent); font-style: italic; width: 2rem; flex: none; }
+  .index .note { margin-left: auto; font-style: italic; color: var(--soft); font-size: 1.05rem; text-align: right; }
+
+  .pairs { display: grid; gap: 0; }
+  .pairs > div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--hair);
+  }
+  .pairs > div:first-child { border-top: 0; padding-top: 0; }
+  .pairs dt { padding-top: 0.3rem; }
+  .pairs dd { margin: 0; }
+  .line { display: block; }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 3rem; }
+    .hero-left { padding: 0 0 3rem; }
+    .hero-right { border-left: 0; border-top: 1px solid var(--hair); padding: 2rem 0 0; }
+  }
+  @media (max-width: 560px) {
+    .pairs > div { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>
