@@ -24,8 +24,7 @@ export type Job = {
 
 export const experience: Job[] = [
   {
-    // TODO: confirm start month
-    dates: '2026 – Present',
+    dates: 'Oct 2026 – Present',
     org: 'Southern California Edison',
     title: 'GIS & System Support Specialist',
     bullets: [
@@ -36,8 +35,7 @@ export const experience: Job[] = [
     tools: ['ArcGIS Pro', 'ArcGIS Online', 'Experience Builder', 'Field Maps'],
   },
   {
-    // TODO: confirm end month
-    dates: 'Feb 2025 – 2026',
+    dates: 'Feb 2025 – Aug 2026',
     org: 'TYPSA US',
     title: 'GIS Specialist',
     bullets: [
