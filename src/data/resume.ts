@@ -1,5 +1,3 @@
-// All resume content lives here. Edit this file to update the Home page.
-
 export const intro = {
   name: 'Jacob Seamus Olson',
   role: 'GIS Specialist & Web GIS Developer',
@@ -9,6 +7,7 @@ export const intro = {
     'My work centers on web GIS applications, Python automation, and spatial analysis that supports environmental and infrastructure decisions.',
   ],
   links: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jacob-olson-ms-448b77135' },
     { label: 'GitHub', href: 'https://github.com/skandinova' },
     { label: 'Olson Geospatial', href: 'https://olsongeospatial.com' },
   ],
